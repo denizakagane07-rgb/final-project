@@ -87,7 +87,6 @@ LEFT JOIN items_agg i ON o.order_id = i.order_id
 LEFT JOIN payments_agg p ON o.order_id = p.order_id
 WHERE o.order_id IS NOT NULL AND o.customer_id IS NOT NULL
 ON CONFLICT (order_id) DO UPDATE SET
-    -- Не перезаписываем статус, если streaming уже обновил его более свежими данными
     order_status = CASE
         WHEN dds.fact_orders.last_source = 'stream' THEN dds.fact_orders.order_status
         ELSE EXCLUDED.order_status
